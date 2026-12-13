@@ -1,0 +1,9 @@
+{
+  "id": "vault-orbit",
+  "name": "Vault Orbit 3D",
+  "version": "3.0.0",
+  "author": "Kyle Coleman",
+  "minAppVersion": "1.8.7",
+  "isDesktopOnly": false,
+  "description": "Explore notes in 3D, replay your vault timeline and trace paths between linked notes."
+}

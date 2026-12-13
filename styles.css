@@ -1,0 +1,291 @@
+/* Vault Orbit 3D's dark viewing surface stays local to the graph pane. */
+.view-content.pg-host { position:relative; padding:0 !important; overflow:hidden !important }
+.pg-app {
+	--canvas:#0d0e12;
+	--rail:#111217;
+	--panel:#17181e;
+	--current:#1d1e25;
+	--control:#24252e;
+	--rule:#2e303b;
+	--edge:#3b3d4b;
+	--keyline:#737686;
+	--hover:#85899b;
+	--ink:#fafafc;
+	--body:#d4d5df;
+	--label:#afb1c1;
+	--muted:#9a9dad;
+	--violet:#7955e9;
+	--caption:.75rem;
+	--base:.8125rem;
+	--emphasis:.875rem;
+	--section:1rem;
+	--title:2rem;
+	--type:Inter, var(--font-interface, "Segoe UI"), sans-serif;
+	--gutter:24px;
+	position:absolute; inset:0; isolation:isolate; overflow:hidden;
+	container:vault-orbit-3d / size;
+	background:var(--canvas);
+	color:var(--body);
+	color-scheme:dark;
+	font:400 var(--base)/1.54 var(--type);
+	font-variant-numeric:tabular-nums;
+	font-synthesis:none;
+	user-select:none;
+	outline:none;
+}
+.pg-app *, .pg-app *::before, .pg-app *::after { box-sizing:border-box }
+.pg-app [hidden], .pg-app .scene-nav-info, .pg-app .graph-info-msg { display:none !important }
+.pg-scene { position:absolute; inset:0 }
+.pg-scene canvas { display:block }
+.pg-scene:not(:hover) .scene-tooltip, .pg-coasting .scene-tooltip { visibility:hidden }
+.pg-app h2, .pg-app h3, .pg-app p { font:inherit; color:inherit; margin:0; overflow-wrap:anywhere; text-wrap:pretty }
+.pg-app h2 { font-size:var(--section); font-weight:500; line-height:1.5; color:var(--ink) }
+.pg-app h3 { font-weight:500; color:var(--ink); font-size:var(--emphasis); margin:24px 0 8px }
+.pg-app p { margin:8px 0 12px }
+.pg-app svg { stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; fill:none; flex:none; width:16px; height:16px; color:var(--muted) }
+.pg-app :is(button,input,select,kbd) { font:inherit; box-shadow:none; margin:0; color:inherit; font-variant-numeric:tabular-nums }
+.pg-app button.pg-btn {
+	display:inline-flex; align-items:center; justify-content:center; flex:none;
+	height:40px; min-width:40px; gap:8px; padding:0 12px;
+	border:1px solid transparent; border-radius:6px; background:transparent;
+	color:var(--body); font-weight:500; cursor:pointer; white-space:nowrap;
+}
+.pg-app .pg-btn:not(:has(.pg-caption)) { padding:0 }
+.pg-app button.pg-btn:not(:disabled):hover { border-color:var(--hover) }
+.pg-app .pg-btn[aria-pressed="true"] { background:var(--current); color:var(--ink); border-color:var(--edge) }
+.pg-app .pg-btn[aria-pressed="true"] svg { color:var(--ink) }
+.pg-app .pg-play svg { color:inherit }
+.pg-app :is(button.pg-btn, input, select):disabled { color:var(--muted); border-color:var(--edge); cursor:not-allowed }
+.pg-app :is(button.pg-btn, input, select):focus-visible,
+.pg-app :is(.pg-track,.pg-date-field):focus-within { outline:2px solid var(--ink); outline-offset:3px }
+.pg-app .pg-header, .pg-rail, .pg-timeline, .pg-inspector { position:absolute }
+.pg-app .pg-header {
+	display:flex; align-items:center; gap:8px; padding:12px var(--gutter);
+	inset:0 0 auto; background:var(--rail); border-bottom:1px solid var(--rule);
+}
+.pg-brand { display:flex; align-items:center; gap:8px; padding-inline-end:20px; border-inline-end:1px solid var(--edge); white-space:nowrap }
+.pg-wordmark { font-size:var(--section); font-weight:500; letter-spacing:-.025em; color:var(--ink) }
+.pg-dimension { font-size:var(--caption); color:var(--label); letter-spacing:0 }
+.pg-app svg.pg-logo { width:30px; height:30px; color:var(--ink) }
+.pg-vault { display:flex; align-items:baseline; gap:12px; flex:1; min-width:0; padding-inline:12px }
+.pg-vault-name { font-size:var(--emphasis); font-weight:500; color:var(--ink) }
+.pg-stats, .pg-meta, .pg-summary, .pg-axis, .pg-shortcut, .pg-source, .pg-app .pg-fine { font-size:var(--caption); line-height:1.333; color:var(--muted) }
+.pg-vault-name, .pg-stats, .pg-meta, .pg-summary, .pg-name, .pg-stamp { overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+.pg-stats { flex-shrink:0 }
+.pg-app button.pg-find { gap:10px; font-weight:400; color:var(--label); padding:0 10px; background:var(--panel); border-color:var(--edge) }
+.pg-app kbd.pg-shortcut { min-width:20px; margin-inline-start:24px; padding:0 4px; border:1px solid var(--edge); background:var(--control); color:var(--label); border-radius:6px; font-size:var(--caption); line-height:18px }
+.pg-app .pg-header [aria-pressed="true"] svg { color:var(--violet) }
+.pg-rail, .pg-timeline, .pg-inspector { background:var(--panel); border:1px solid var(--rule); border-radius:16px }
+.pg-rail { display:flex; flex-direction:column; right:calc(var(--gutter) + 38px); top:46%; transform:translateY(-50%); padding:4px; border-radius:8px }
+.pg-spacing {
+	position:absolute; top:0; left:calc(100% + 6px); height:100%; width:32px;
+	display:flex; flex-direction:column; align-items:center; gap:4px; padding:3px 0;
+	background:var(--panel); border:1px solid var(--rule); border-radius:8px; color:var(--label);
+}
+.pg-spacing svg { flex:none; width:16px; height:16px }
+.pg-app .pg-rail .pg-spacing button.pg-btn { width:26px; min-width:26px; height:26px; border-radius:5px }
+.pg-app .pg-spacing input.pg-spread {
+	--thumb-radius:6px;
+	appearance:none; writing-mode:vertical-lr; direction:ltr; touch-action:none;
+	margin:-4px 0; padding:0; border:0; height:0; min-height:0; width:28px; flex:1;
+	/* Only draw the line between the two reachable thumb centers. */
+	background:linear-gradient(var(--keyline),var(--keyline)) center / 2px calc(100% - 2 * var(--thumb-radius)) no-repeat;
+	box-shadow:none; cursor:ns-resize;
+}
+.pg-app .pg-spacing input.pg-spread::-webkit-slider-runnable-track {
+	width:calc(2 * var(--thumb-radius)); height:100%; background:transparent; border:0; box-shadow:none;
+}
+.pg-app .pg-spacing input.pg-spread::-webkit-slider-thumb {
+	/* Obsidian offsets horizontal range thumbs vertically. Keep this one centered. */
+	appearance:none; width:calc(2 * var(--thumb-radius)); height:calc(2 * var(--thumb-radius));
+	margin:0; transform:none; translate:none; inset:auto; box-sizing:border-box;
+	border:2px solid var(--panel); background:var(--ink); box-shadow:0 0 0 1px var(--label); border-radius:50%;
+}
+.pg-app .pg-spacing input.pg-spread:is(:hover,:active,:focus-visible)::-webkit-slider-thumb { background:#c8baff; box-shadow:0 0 0 2px var(--violet) }
+.pg-spread-value {
+	position:absolute; top:50%; right:calc(100% + 62px); padding:4px 8px; border-radius:6px; background:var(--control);
+	font-size:var(--caption); color:var(--ink); font-variant-numeric:tabular-nums; pointer-events:none; opacity:0;
+}
+.pg-spacing:is(:hover,:focus-within) .pg-spread-value { opacity:1 }
+.pg-divider { margin:4px 8px; height:1px; background:var(--rule) }
+.pg-app button.pg-restore { position:absolute; top:16px; right:16px; border-color:var(--edge); background:var(--panel) }
+.pg-app.pg-silent :is(.pg-header,.pg-rail,.pg-timeline,.scene-tooltip) { display:none }
+.pg-tooltip {
+	display:block; max-width:280px; border-radius:6px; border:1px solid var(--edge); padding:6px 10px;
+	background:var(--control); color:var(--ink); font:500 var(--caption)/1.333 var(--type); white-space:normal; overflow-wrap:anywhere;
+}
+.pg-app .pg-empty { position:absolute; top:44%; left:50%; transform:translate(-50%,-50%); margin:0; width:min(340px,90%); text-align:center; font-size:var(--emphasis) }
+
+/* Timeline: transport, dated histogram, then date basis. */
+.pg-timeline {
+	display:grid; grid-template-columns:auto minmax(0,1fr) 140px; gap:24px; align-items:center;
+	bottom:20px; left:var(--gutter); right:var(--gutter); padding:16px 24px;
+}
+.pg-time-left { display:flex; align-items:center; flex-direction:column; gap:8px; padding-inline-end:24px; border-inline-end:1px solid var(--rule); min-width:0 }
+.pg-date-field { position:relative; display:flex; align-items:center; justify-content:center; gap:8px; cursor:pointer; max-width:100%; border-radius:6px }
+.pg-stamp { font-size:var(--section); font-weight:500; letter-spacing:-.015em; line-height:24px; color:var(--ink) }
+.pg-app .pg-date-field input.pg-picker { position:absolute; inset:0; width:100%; height:100%; opacity:0; padding:0; cursor:pointer }
+.pg-app .pg-picker::-webkit-calendar-picker-indicator { position:absolute; inset:0; width:100%; height:100%; cursor:pointer }
+.pg-transport, .pg-time-top, .pg-head, .pg-actions, .pg-setting { display:flex; align-items:center }
+.pg-transport { gap:4px }
+.pg-app .pg-transport .pg-btn { height:32px; min-width:32px }
+.pg-app .pg-transport .pg-play:enabled { background:var(--violet); border-color:var(--violet) }
+.pg-app .pg-transport .pg-play, .pg-app .pg-transport .pg-speed { min-width:40px; height:36px; background:var(--control); color:var(--ink); border-color:var(--keyline); padding:0 4px }
+.pg-app .pg-transport .pg-speed { font-size:var(--caption); min-width:44px }
+.pg-app .pg-transport .pg-btn:disabled { color:var(--muted) }
+.pg-app .pg-transport button:is(:first-child,:nth-child(3)):disabled { border-color:transparent }
+.pg-app .pg-transport .pg-btn:disabled svg { color:var(--keyline) }
+.pg-time-top { gap:12px; height:24px }
+.pg-time-title { font-weight:500; color:var(--ink) }
+.pg-app .pg-time-top .pg-btn { min-width:24px; height:24px; font-size:var(--caption); color:var(--label) }
+.pg-time-top .pg-btn:has(.pg-caption) { text-decoration:underline; text-underline-offset:3px; padding:0 4px }
+.pg-app .pg-time-top .pg-btn:has(.pg-caption):is(:hover,:focus-visible) { color:var(--ink) }
+.pg-summary { flex:1 }
+.pg-track { position:relative; height:36px; margin:4px 4px 0; border-bottom:1px solid var(--keyline) }
+.pg-bars { position:absolute; inset:4px 0 0; display:flex; align-items:end; gap:clamp(1px,.25cqw,4px) }
+.pg-bars i { flex:1; display:block; border-radius:2px 2px 0 0; min-height:4px; background:var(--label) }
+/* The end stops sit on the edges. Match each bar to its hover interval. */
+.pg-bars i:is(:first-child,:last-child):not(:only-child) { flex-grow:.5 }
+.pg-bars i.pg-future { background:var(--keyline) }
+.pg-app .pg-track input.pg-range { position:absolute; inset:0; width:100%; height:100%; opacity:0; padding:0; cursor:ew-resize; touch-action:none }
+.pg-app input.pg-range::-webkit-slider-thumb { width:1px }
+.pg-app .pg-still input.pg-range { cursor:default }
+.pg-cursor { position:absolute; left:0; will-change:transform; top:0; bottom:-2px; width:2px; margin-left:-1px; background:var(--ink); outline:1px solid var(--panel) }
+.pg-cursor::before { content:""; position:absolute; width:8px; height:8px; left:-3px; top:-2px; background:var(--ink) }
+.pg-axis { position:relative; margin:6px 4px 0; height:16px }
+.pg-tick { position:absolute; white-space:nowrap; transform:translateX(-50%) }
+.pg-tick:last-child { transform:translateX(-100%) }
+.pg-tick:first-child { transform:none }
+.pg-readout { position:absolute; bottom:calc(100% + 8px); width:max-content; max-width:min(185px,100%); padding:6px 10px; font-size:var(--caption); color:var(--ink); background:var(--control); border:1px solid var(--edge); border-radius:6px; pointer-events:none }
+.pg-source { color:var(--label); display:grid; min-width:0; gap:6px }
+.pg-field { position:relative; display:block; min-width:0 }
+.pg-app .pg-field svg { position:absolute; right:12px; top:50%; transform:translateY(-50%) rotate(90deg); color:var(--label); width:14px; height:14px; pointer-events:none }
+.pg-app select.pg-select, .pg-app input.pg-search {
+	display:block; width:100%; min-width:0; height:40px; padding:0 12px;
+	border:1px solid var(--keyline); border-radius:6px; background:var(--control); color:var(--ink);
+	font:400 var(--base)/1.54 var(--type);
+}
+.pg-app select.pg-select { appearance:none; padding-inline-end:34px; cursor:pointer; text-overflow:ellipsis }
+.pg-app :is(select.pg-select,input.pg-search):enabled:hover { border-color:var(--hover) }
+.pg-search::placeholder { color:var(--label) }
+
+/* Inspector */
+.pg-inspector { display:flex; flex-direction:column; top:80px; right:var(--gutter); width:min(360px,calc(100% - 32px)); max-height:calc(100% - 236px) }
+.pg-head { gap:8px; padding:12px 16px 12px 24px; border-bottom:1px solid var(--rule) }
+.pg-head h2 { flex:1 }
+.pg-head:has(.pg-btn:first-child:not([hidden])) { padding-inline-start:12px }
+.pg-body { overflow:auto; overscroll-behavior:contain; min-height:0; padding:24px }
+.pg-body > :first-child { margin-top:0 }
+.pg-app .pg-head h2:focus { outline:none }
+.pg-body .pg-lead { font-size:var(--emphasis); color:var(--ink) }
+.pg-app .pg-fine { margin-top:16px }
+.pg-app .pg-body .pg-btn { background:var(--control); border-color:var(--keyline); color:var(--ink) }
+.pg-app .pg-body button.pg-note {
+	display:flex; width:calc(100% + 16px); height:auto; min-height:40px; padding:8px; margin:0 -8px;
+	background:transparent; border-color:transparent; border-radius:8px; gap:8px; color:var(--body); text-align:left; font-weight:400;
+}
+.pg-note .pg-dot { width:8px; height:8px; flex:none; border-radius:50% }
+.pg-note .pg-name { flex:1; line-height:20px }
+.pg-note .pg-meta { max-width:36% }
+.pg-app .pg-note svg { width:14px; height:14px }
+.pg-big { font-size:var(--section); line-height:1.5; letter-spacing:-.015em; color:var(--ink); font-weight:500; overflow-wrap:anywhere }
+.pg-app .pg-path, .pg-app .pg-tags { color:var(--label); font-size:var(--caption); user-select:text }
+.pg-actions { flex-wrap:wrap; gap:8px; margin-block:16px 0 }
+.pg-dates { display:grid; grid-template-columns:1fr auto; gap:8px; margin:16px 0 }
+.pg-dates span:nth-child(odd) { color:var(--label) }
+.pg-setting { justify-content:space-between; gap:16px; padding-block:12px; overflow-wrap:anywhere }
+.pg-setting + .pg-setting { border-top:1px solid var(--rule) }
+.pg-hint { color:var(--label); font-size:var(--caption); margin-inline-start:8px; white-space:nowrap }
+.pg-body > .pg-setting:first-child { padding-top:0 }
+.pg-app .pg-setting input[type=checkbox] {
+	appearance:none; flex:none; width:40px; height:24px; display:grid; align-items:center;
+	background:var(--control); border:1px solid var(--keyline); border-radius:6px; cursor:pointer; padding:3px;
+}
+.pg-app .pg-setting input[type=checkbox]::before { content:""; width:16px; height:16px; background:var(--ink); border-radius:0; justify-self:start; position:static; transform:none; mask:none }
+.pg-app .pg-setting input[type=checkbox]::after { display:none }
+.pg-app .pg-setting input[type=checkbox]:checked { background:var(--violet); border-color:transparent }
+.pg-app .pg-setting input[type=checkbox]:checked::before { justify-self:end }
+.pg-app .pg-setting input[type=checkbox]:hover { border-color:var(--hover) }
+.pg-app .pg-setting input[type=checkbox]:checked:hover { border-color:var(--label) }
+@container vault-orbit-3d (width < 940px) {
+	.pg-header,.pg-rail,.pg-inspector,.pg-timeline { --gutter:16px }
+	.pg-app .pg-header { gap:4px }
+	.pg-vault { display:block }
+	.pg-vault-name { line-height:20px }
+	.pg-brand { padding-inline-end:12px }
+	.pg-timeline { gap:16px; padding:16px; grid-template-columns:auto minmax(0,1fr) 132px }
+	.pg-time-left { padding-inline-end:16px }
+	.pg-rail .pg-btn { min-width:36px; height:36px }
+	.pg-inspector { width:min(336px,calc(100% - 32px)) }
+	.pg-body { padding:16px }
+}
+@container vault-orbit-3d (width < 680px) {
+	.pg-app .pg-find .pg-shortcut { display:none }
+	.pg-app .pg-find.pg-btn { padding:0; border-color:transparent; background:transparent }
+	.pg-wordmark,.pg-header .pg-caption,.pg-time-title { display:none }
+	.pg-brand { border:0; padding:0 }
+	.pg-app .pg-header { padding:10px 12px; gap:4px }
+	.pg-app .pg-header button.pg-btn { padding:0; min-width:36px; height:36px }
+	.pg-vault { padding-inline:6px }
+	.pg-app .pg-timeline { padding:12px 16px; bottom:12px; grid-template-columns:minmax(0,1fr) 126px; gap:8px 16px }
+	.pg-time-left { align-items:flex-start; padding:0; border:0; gap:6px }
+	.pg-app .pg-transport .pg-btn { height:30px; min-width:30px }
+	.pg-app .pg-transport .pg-speed { min-width:40px }
+	.pg-plot { grid-column:1/-1; grid-row:2 }
+	.pg-track { height:26px; margin-top:0 }
+	.pg-bars { gap:1px }
+	.pg-rail { right:46px }
+	.pg-app .pg-rail button { min-width:32px; height:32px }
+	.pg-inspector { top:68px; max-height:calc(100% - 254px) }
+	.pg-stamp { font-size:var(--emphasis) }
+}
+@container vault-orbit-3d (width < 530px) {
+	.pg-vault-name { font-size:var(--base) }
+	.pg-time-top { gap:6px }
+	.pg-app .pg-timeline { left:10px; right:10px; padding:12px; gap:8px; grid-template-columns:minmax(0,1fr) 120px }
+	.pg-app .pg-field svg { right:8px }
+	.pg-app select.pg-select { padding-inline:8px 24px }
+	.pg-stats { white-space:normal; max-height:32px }
+}
+@container vault-orbit-3d (width < 355px) {
+	.pg-app .pg-header { padding-inline:6px; gap:0 }
+	.pg-brand,.pg-date-field svg { display:none }
+	.pg-app .pg-timeline { padding:8px; gap:4px; grid-template-columns:minmax(0,1fr) 112px }
+	.pg-app .pg-transport .pg-btn { min-width:26px }
+	.pg-app .pg-transport .pg-speed { min-width:36px }
+	.pg-app .pg-transport { gap:2px }
+	.pg-app .pg-inspector { top:76px }
+}
+@container vault-orbit-3d (height < 520px) {
+	.pg-app .pg-header { padding-block:6px }
+	.pg-app .pg-timeline { padding-block:6px; bottom:6px }
+	.pg-axis { display:none }
+	.pg-inspector { top:60px; max-height:calc(100% - 162px) }
+	.pg-app .pg-rail button { height:28px; min-width:30px }
+	.pg-app .pg-rail { top:45% }
+}
+@container vault-orbit-3d (height < 520px) and (width < 680px) {
+	.pg-track { height:20px }
+	.pg-time-top { height:22px }
+	.pg-app .pg-timeline { row-gap:2px }
+	.pg-app .pg-inspector { max-height:calc(100% - 202px) }
+}
+@container vault-orbit-3d (height < 390px) {
+	.pg-app .pg-rail { display:none }
+	.pg-inspector { z-index:1; max-height:calc(100% - 72px) !important }
+}
+@media (forced-colors:active) {
+	.pg-app select.pg-select,.pg-app .pg-setting input[type=checkbox] { appearance:auto }
+	.pg-field svg,.pg-setting input[type=checkbox]::before { display:none }
+	.pg-app :focus-visible { outline-color:Highlight !important }
+}
+
+@container vault-orbit-3d (width < 580px) and (height >= 520px) {
+	.pg-app .pg-inspector {
+		width:auto; inset:auto 10px 188px; height:42cqh; max-height:calc(100% - 258px);
+	}
+	.pg-head { padding:6px 8px 6px 16px }
+}
+@container vault-orbit-3d (width < 580px) and (height < 520px) {
+	.pg-app .pg-inspector { inset:58px 10px auto; width:auto; max-height:calc(100% - 202px) }
+}

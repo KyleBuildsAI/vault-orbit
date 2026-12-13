@@ -1,0 +1,55 @@
+/* Offline note reader, outside the plugin view. */
+:root {
+	color-scheme: dark;
+	--font-interface: Inter, "Segoe UI", sans-serif;
+}
+body {
+	font:400 .8125rem/1.54 var(--font-interface);
+	color:#d4d5df;
+	background:#0d0e12;
+}
+html,
+body,
+main,
+.view-content {
+	margin: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+}
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+button,
+input,
+select {
+	font: inherit;
+	color: inherit;
+}
+button {
+	cursor: pointer;
+}
+
+.demo-note, .demo-notice {
+	padding:24px;
+	background:#17181e;
+	border:1px solid #3b3d4b;
+	color:#d4d5df;
+	border-radius:16px;
+	overflow-wrap:anywhere;
+}
+.demo-notice { position:fixed; bottom:24px; left:24px }
+.demo-note { width:min(520px,92vw); max-height:80vh; box-shadow:0 10px 30px rgb(0 0 0 / 24%) }
+.demo-note::backdrop { background:rgb(0 0 0 / 55%) }
+.demo-note h1 { font:500 2rem/1.19 var(--font-interface); letter-spacing:-.025em; color:#fafafc; margin:12px 0 }
+.demo-note h2 { margin:24px 0 8px; padding-top:16px; border-top:1px solid #2e303b; font:500 1rem/1.5 var(--font-interface) }
+.demo-meta, .demo-tags { color:#afb1c1; font-size:.75rem; line-height:1.33; white-space:pre-wrap }
+.demo-meta { margin-right:40px }
+.demo-note button { display:block; background:transparent; border:none; color:#afb1c1 }
+.demo-note button:focus-visible { outline:2px solid #fafafc; outline-offset:3px }
+.demo-note .demo-close { position:absolute; right:16px; top:12px; width:36px; height:36px; font-size:1rem; border-radius:6px; border:1px solid transparent }
+.demo-note .demo-close:hover { border-color:#85899b }
+.demo-note .demo-reference { text-align:left; padding:8px 0; text-decoration:underline; text-underline-offset:3px }
+.demo-reference:is(:hover,:focus-visible) { color:#fafafc }

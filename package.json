@@ -1,0 +1,33 @@
+{
+  "name": "vault-orbit",
+  "private": true,
+  "version": "3.0.0",
+  "author": "Kyle Coleman",
+  "description": "Explore notes in 3D, replay your vault timeline and trace paths between linked notes.",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc --noEmit && node scripts/bundle.mjs",
+    "demo": "npm run build && node tests/demo/build.cjs",
+    "test": "node tests/index.cjs && node tests/history.cjs && node tests/slice.cjs",
+    "test:ui": "npm run demo && node tests/explorer.cjs && node tests/momentum.cjs && node tests/continuity.cjs && node tests/juice.cjs && node tests/glass.cjs && node tests/smoke.cjs",
+    "release:check": "npm test && npm run build && node scripts/check-release.mjs"
+  },
+  "dependencies": {
+    "3d-force-graph": "1.70.14",
+    "three": "0.146.0"
+  },
+  "overrides": {
+    "three-forcegraph": "1.39.6",
+    "three-render-objects": "1.27.4",
+    "kapsule": "1.13.8",
+    "d3-force-3d": "3.0.3",
+    "data-joint": "1.2.6"
+  },
+  "devDependencies": {
+    "@types/three": "0.146.0",
+    "esbuild": "0.25.12",
+    "obsidian": "1.8.7",
+    "playwright-core": "1.66.0",
+    "typescript": "5.8.3"
+  }
+}
