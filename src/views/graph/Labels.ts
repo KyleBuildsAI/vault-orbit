@@ -11,7 +11,7 @@ const font = '500 12px Inter, "Segoe UI", sans-serif';
 // projected by the same camera and in the same draw as the graph. Moving
 // the camera no longer generates DOM mutations or a second compositor pass.
 class Tag {
-	private canvas = document.createElement("canvas");
+	private canvas = createEl("canvas");
 	private brush = this.canvas.getContext("2d")!;
 	private texture = new CanvasTexture(this.canvas);
 	private key = "";
@@ -114,7 +114,7 @@ export class Labels {
 	private enabled = false;
 	private widths = new Map<string, number>();
 	private sides = new Map<string, number>();
-	private measure = document.createElement("canvas").getContext("2d")!;
+	private measure = createEl("canvas").getContext("2d")!;
 
 	constructor(private f: Stage) {
 		this.measure.font = font;

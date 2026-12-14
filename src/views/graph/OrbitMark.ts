@@ -2,14 +2,13 @@ export const orbitIcon = "vault-orbit-3d";
 
 // The header and Obsidian's icon registry share a 100-unit drawing.
 export function orbitMark() {
-	const ns = "http://www.w3.org/2000/svg";
-	const svg = document.createElementNS(ns, "svg");
+	const svg = createSvg("svg");
 	svg.setAttribute("viewBox", "0 0 100 100");
 	svg.setAttribute("aria-hidden", "true");
 	svg.classList.add("pg-logo");
-	const plane = document.createElementNS(ns, "g");
+	const plane = createSvg("g");
 	plane.setAttribute("transform", "rotate(-43 50 50)");
-	const orbit = document.createElementNS(ns, "ellipse");
+	const orbit = createSvg("ellipse");
 	orbit.setAttribute("cx", "50");
 	orbit.setAttribute("cy", "50");
 	orbit.setAttribute("rx", "47");
@@ -19,7 +18,7 @@ export function orbitMark() {
 	orbit.setAttribute("fill", "none");
 	plane.append(orbit);
 	for (const [x, y, radius] of [[50, 50, 12], [96.54, 45.41, 8.5], [13.99, 71.21, 10]]) {
-		const node = document.createElementNS(ns, "circle");
+		const node = createSvg("circle");
 		node.setAttribute("cx", String(x));
 		node.setAttribute("cy", String(y));
 		node.setAttribute("r", String(radius));

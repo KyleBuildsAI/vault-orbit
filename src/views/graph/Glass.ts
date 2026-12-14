@@ -160,6 +160,7 @@ const surface = `
 export class Glass {
 	readonly mesh: Mesh<InstancedBufferGeometry, ShaderMaterial>;
 	private texture?: FramebufferTexture;
+	private captureSize = new Vector2();
 	private origin = new Vector2();
 	private pixels = new Vector2(1, 1);
 
@@ -189,9 +190,10 @@ export class Glass {
 		else renderer.getDrawingBufferSize(this.pixels);
 		const { x: w, y: h } = this.pixels;
 		if (!w || !h || Math.max(w, h) > renderer.capabilities.maxTextureSize) return;
-		if (!this.texture || this.texture.image.width !== w || this.texture.image.height !== h) {
+		if (!this.texture || !this.captureSize.equals(this.pixels)) {
 			this.texture?.dispose();
 			this.texture = new FramebufferTexture(w, h, RGBAFormat);
+			this.captureSize.copy(this.pixels);
 			this.texture.minFilter = this.texture.magFilter = LinearFilter;
 			u.sceneLight.value = this.texture;
 		}

@@ -3,6 +3,19 @@ import { communities } from "../../graph/Communities";
 import type { Star as Node } from "../../graph/Atlas";
 
 type Spring = {source: Node; target: Node};
+// The graph wrapper exposes untyped D3 accessors. Narrow only the forces we configure.
+interface SpringForce {
+	(alpha: number): void;
+	distance(accessor: (edge: Spring) => number): void;
+	strength(accessor: (edge: Spring) => number): void;
+}
+interface ChargeForce {
+	(alpha: number): void;
+	strength(accessor: (node: Node) => number): void;
+	distanceMax(value: number): ChargeForce;
+	distanceMin(value: number): ChargeForce;
+	theta(value: number): ChargeForce;
+}
 type Body = Node & {vx: number; vy: number; vz: number};
 
 // A single strong spring per edge makes index notes collapse their neighborhoods.
@@ -14,7 +27,7 @@ export function configureLayout(graph: ForceGraph3DInstance, nodes: Node[], spac
 	const same = (a: Node,b: Node) => groups.get(a.id) === groups.get(b.id);
 	const centers = new Float32Array(4 * nodes.length);
 	const slots = nodes.map(n => groups.get(n.id)! * 4);
-	const links = graph.d3Force("link")!;
+	const links = graph.d3Force("link") as SpringForce;
 	links.distance(({source, target}: Spring) => {
 		const degree = Math.max(source.links.length, target.links.length);
 		return scale * (same(source,target) ? 38 + 6 * Math.log2(1 + degree) : 240);
@@ -23,7 +36,7 @@ export function configureLayout(graph: ForceGraph3DInstance, nodes: Node[], spac
 		const a = source.links.length, b = target.links.length;
 		return (same(source,target) ? .62 : .048) / (Math.max(1, Math.min(a,b)) * Math.sqrt(1 + Math.max(a,b) * .035));
 	});
-	const charge = graph.d3Force("charge")!;
+	const charge = graph.d3Force("charge") as ChargeForce;
 	charge.strength((n: Node) => (n.links.length ? -102 : -22) * scale * scale);
 	charge.distanceMax(165 * scale).distanceMin(12 * scale).theta(1.06);
 	const bound = Math.max(120, Math.cbrt(nodes.length) * 26) * scale;

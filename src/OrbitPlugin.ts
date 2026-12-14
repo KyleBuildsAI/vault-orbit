@@ -132,10 +132,7 @@ class OrbitPane extends ItemView {
 	async onOpen() {
 		const container = this.contentEl;
 		const make = (name: string, parent: HTMLElement) => {
-			const child = container.ownerDocument.createElement("div");
-			child.className = "pg-" + name;
-			parent.appendChild(child);
-			return child;
+			return parent.createDiv({ cls: "pg-" + name });
 		};
 		container.classList.add("pg-host");
 		const region = make("app", container);

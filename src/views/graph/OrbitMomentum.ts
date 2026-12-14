@@ -14,6 +14,8 @@ export class OrbitMomentum {
 	private angle = new Spherical();
 	private events = new AbortController();
 
+	private get win() { return this.root.ownerDocument.defaultView ?? window; }
+
 	constructor(
 		private root: HTMLElement, private camera: PerspectiveCamera,
 		private controls: OrbitControls, private reduced: MediaQueryList,
@@ -74,8 +76,8 @@ export class OrbitMomentum {
 		this.yaw *= gain;
 		this.pitch *= gain;
 		this.pointer = null;
-		this.last = performance.now();
-		this.frame = requestAnimationFrame(this.coast);
+		this.last = this.win.performance.now();
+		this.frame = this.win.requestAnimationFrame(this.coast);
 		this.root.classList.add("pg-coasting");
 	};
 
@@ -96,12 +98,12 @@ export class OrbitMomentum {
 		this.yaw *= decay;
 		this.pitch *= decay;
 		if (Math.hypot(this.yaw, this.pitch) < .025) return this.stop();
-		this.frame = requestAnimationFrame(this.coast);
+		this.frame = this.win.requestAnimationFrame(this.coast);
 	};
 
 	stop = () => {
 		if (!this.active) return;
-		cancelAnimationFrame(this.frame);
+		this.win.cancelAnimationFrame(this.frame);
 		this.frame = 0;
 		this.pointer = null;
 		this.root.classList.remove("pg-coasting");

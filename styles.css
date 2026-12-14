@@ -1,5 +1,5 @@
 /* Vault Orbit 3D's dark viewing surface stays local to the graph pane. */
-.view-content.pg-host { position:relative; padding:0 !important; overflow:hidden !important }
+body .view-content.pg-host { position:relative; padding:0; overflow:hidden }
 .pg-app {
 	--canvas:#0d0e12;
 	--rail:#111217;
@@ -34,7 +34,7 @@
 	outline:none;
 }
 .pg-app *, .pg-app *::before, .pg-app *::after { box-sizing:border-box }
-.pg-app [hidden], .pg-app .scene-nav-info, .pg-app .graph-info-msg { display:none !important }
+body .pg-host .pg-app [hidden], .pg-app .pg-scene .scene-nav-info, .pg-app .pg-scene .graph-info-msg { display:none }
 .pg-scene { position:absolute; inset:0 }
 .pg-scene canvas { display:block }
 .pg-scene:not(:hover) .scene-tooltip, .pg-coasting .scene-tooltip { visibility:hidden }
@@ -50,7 +50,7 @@
 	border:1px solid transparent; border-radius:6px; background:transparent;
 	color:var(--body); font-weight:500; cursor:pointer; white-space:nowrap;
 }
-.pg-app .pg-btn:not(:has(.pg-caption)) { padding:0 }
+.pg-app .pg-btn:not(.pg-captioned) { padding:0 }
 .pg-app button.pg-btn:not(:disabled):hover { border-color:var(--hover) }
 .pg-app .pg-btn[aria-pressed="true"] { background:var(--current); color:var(--ink); border-color:var(--edge) }
 .pg-app .pg-btn[aria-pressed="true"] svg { color:var(--ink) }
@@ -138,8 +138,8 @@
 .pg-time-top { gap:12px; height:24px }
 .pg-time-title { font-weight:500; color:var(--ink) }
 .pg-app .pg-time-top .pg-btn { min-width:24px; height:24px; font-size:var(--caption); color:var(--label) }
-.pg-time-top .pg-btn:has(.pg-caption) { text-decoration:underline; text-underline-offset:3px; padding:0 4px }
-.pg-app .pg-time-top .pg-btn:has(.pg-caption):is(:hover,:focus-visible) { color:var(--ink) }
+.pg-time-top .pg-btn.pg-captioned { text-decoration:underline; text-underline-offset:3px; padding:0 4px }
+.pg-app .pg-time-top .pg-btn.pg-captioned:is(:hover,:focus-visible) { color:var(--ink) }
 .pg-summary { flex:1 }
 .pg-track { position:relative; height:36px; margin:4px 4px 0; border-bottom:1px solid var(--keyline) }
 .pg-bars { position:absolute; inset:4px 0 0; display:flex; align-items:end; gap:clamp(1px,.25cqw,4px) }
@@ -173,7 +173,7 @@
 .pg-inspector { display:flex; flex-direction:column; top:80px; right:var(--gutter); width:min(360px,calc(100% - 32px)); max-height:calc(100% - 236px) }
 .pg-head { gap:8px; padding:12px 16px 12px 24px; border-bottom:1px solid var(--rule) }
 .pg-head h2 { flex:1 }
-.pg-head:has(.pg-btn:first-child:not([hidden])) { padding-inline-start:12px }
+.pg-head.pg-has-back { padding-inline-start:12px }
 .pg-body { overflow:auto; overscroll-behavior:contain; min-height:0; padding:24px }
 .pg-body > :first-child { margin-top:0 }
 .pg-app .pg-head h2:focus { outline:none }
@@ -272,12 +272,12 @@
 }
 @container vault-orbit-3d (height < 390px) {
 	.pg-app .pg-rail { display:none }
-	.pg-inspector { z-index:1; max-height:calc(100% - 72px) !important }
+	.pg-host .pg-app .pg-inspector { z-index:1; max-height:calc(100% - 72px) }
 }
 @media (forced-colors:active) {
 	.pg-app select.pg-select,.pg-app .pg-setting input[type=checkbox] { appearance:auto }
 	.pg-field svg,.pg-setting input[type=checkbox]::before { display:none }
-	.pg-app :focus-visible { outline-color:Highlight !important }
+	.pg-host .pg-app :is(button.pg-btn, input, select):focus-visible { outline-color:Highlight }
 }
 
 @container vault-orbit-3d (width < 580px) and (height >= 520px) {

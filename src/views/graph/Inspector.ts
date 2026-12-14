@@ -9,21 +9,21 @@ export class Inspector {
 	readonly root = el("aside", "inspector");
 	private body = el("div", "body");
 	private opener?: HTMLElement;
+	private head = el("div", "head");
 	private heading = el("h2");
 	private back = button("back", "Back to search", () => this.search());
 	mode?: Panel;
 	private s = this.f.slice;
 	constructor(private f: Stage, private change: () => void) {
-		const head = el("div", "head");
-		head.append(this.back, this.heading, button("close", "Close panel", () => this.close()));
-		this.root.append(head, this.body);
+		this.head.append(this.back, this.heading, button("close", "Close panel", () => this.close()));
+		this.root.append(this.head, this.body);
 		this.root.setAttribute("aria-label", "Graph inspector");
 		this.root.hidden = true;
 	}
 
 	close(move = true) {
 		const focused = this.f.selected.length > 0;
-		if (this.root.contains(document.activeElement)) this.opener?.focus({preventScroll: true});
+		if (this.root.contains(this.root.ownerDocument.activeElement)) this.opener?.focus({preventScroll: true});
 		this.mode = undefined;
 		this.root.hidden = true;
 		this.body.replaceChildren();
@@ -35,13 +35,14 @@ export class Inspector {
 	private panel(mode: Panel, label: string) {
 		const wasFocused = this.f.selected.length > 0;
 		if (!this.mode) this.opener = this.focussedElement();
-		const restoreFocus = this.body.contains(document.activeElement) || this.root.hidden;
+		const restoreFocus = this.body.contains(this.root.ownerDocument.activeElement) || this.root.hidden;
 		this.mode = mode;
 		this.back.onclick = () => this.search();
 		this.back.setAttribute("aria-label", this.back.title = "Back to search");
 		this.heading.textContent = label;
 		this.root.hidden = false;
 		this.back.hidden = mode !== "note" && mode !== "route";
+		this.head.classList.toggle("pg-has-back", !this.back.hidden);
 		this.body.replaceChildren();
 		this.body.scrollTop = 0;
 		this.root.setAttribute("aria-label", label);
@@ -55,7 +56,7 @@ export class Inspector {
 
 	private focussedElement() {
 		const current = this.root.ownerDocument.activeElement;
-		return current instanceof HTMLElement ? current : undefined;
+		return current?.instanceOf(HTMLElement) ? current : undefined;
 	}
 
 	private row(n: Node, meta: string, choose: (n: Node) => void = this.note) {
@@ -214,10 +215,10 @@ export class Inspector {
 			row.append(caption, input);
 			this.body.append(row);
 		};
-		toggle("Galaxy colors", prefs.galaxyColors, v => this.f.plugin.update({ galaxyColors: v }));
-		toggle("Distant stars", prefs.dust, v => this.f.plugin.update({ dust: v }));
-		toggle("Unlinked files", !!prefs.doShowOrphans, v => this.f.plugin.update({ doShowOrphans: v }));
-		toggle("Attachments", !!prefs.doShowAttachments, v => this.f.plugin.update({ doShowAttachments: v }), "May cause lag.");
+		toggle("Galaxy colors", prefs.galaxyColors, v => void this.f.plugin.update({ galaxyColors: v }));
+		toggle("Distant stars", prefs.dust, v => void this.f.plugin.update({ dust: v }));
+		toggle("Unlinked files", !!prefs.doShowOrphans, v => void this.f.plugin.update({ doShowOrphans: v }));
+		toggle("Attachments", !!prefs.doShowAttachments, v => void this.f.plugin.update({ doShowAttachments: v }), "May cause lag.");
 		const controls = el("div", "actions");
 		controls.append(textButton("Reset display", () => {
 			void this.f.plugin.update(null);

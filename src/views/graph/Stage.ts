@@ -49,6 +49,8 @@ export class Stage {
 		return this.occluded + (this.width < 680 ? (compact ? 136 : 180) : (compact ? 96 : 140));
 	}
 
+	private get win() { return this.host.ownerDocument.defaultView ?? window; }
+
 	constructor(readonly plugin: OrbitPlugin, private host: HTMLElement, readonly local: boolean) {
 		this.gap = plugin.options.spacing;
 		this.data = plugin.field(local);
@@ -66,7 +68,7 @@ export class Stage {
 		engine.showNavInfo(false).backgroundColor("rgba(13, 14, 18, 0)").linkVisibility(false)
 			.nodeRelSize(1).nodeColor(this.color).linkHoverPrecision(0).d3AlphaDecay(.035);
 		engine.nodeLabel((star: Star) => {
-			const element = host.ownerDocument.createElement("span");
+			const element = createSpan();
 			element.classList.add("pg-tooltip");
 			element.innerText = title(star);
 			return element.outerHTML;
@@ -145,7 +147,7 @@ export class Stage {
 	}
 
 	private paint() {
-		this.palette = this.settings.galaxyColors ? neighborhoodColors(this.slice.nodes) : new Map();
+		this.palette = this.settings.galaxyColors ? neighborhoodColors(this.slice.nodes) : new Map<string, string>();
 		this.light.refresh();
 	}
 
@@ -203,16 +205,16 @@ export class Stage {
 
 	previewSpacing(value: number) {
 		this.takeControl();
-		cancelAnimationFrame(this.spacingFrame);
-		const startGap = this.gap, start = performance.now();
+		this.win.cancelAnimationFrame(this.spacingFrame);
+		const startGap = this.gap, start = this.win.performance.now();
 		const adjust = (time: number) => {
 			const t = this.reduced ? 1 : Math.min(1, Math.max(0,(time-start)/320));
 			const next = value + (startGap-value) * (1-t)**4;
 			this.light.scalePositions((next + 4)/(this.gap + 4), this.rig.orbit.target);
 			this.gap = next;
-			this.spacingFrame = t === 1 ? 0 : requestAnimationFrame(adjust);
+			this.spacingFrame = t === 1 ? 0 : this.win.requestAnimationFrame(adjust);
 		};
-		this.spacingFrame = requestAnimationFrame(adjust);
+		this.spacingFrame = this.win.requestAnimationFrame(adjust);
 	}
 
 	updateDimensions(panel = this.panelWidth, sheet = this.occluded) {
@@ -243,7 +245,7 @@ export class Stage {
 	destroy() {
 		this.events.abort();
 		this.observer.disconnect();
-		cancelAnimationFrame(this.spacingFrame);
+		this.win.cancelAnimationFrame(this.spacingFrame);
 		this.rig.orbit.removeEventListener("start", this.takeControl);
 		this.rig.stop();
 		this.motion.destroy();

@@ -5,6 +5,7 @@
     "moduleResolution": "Bundler",
     "skipLibCheck": true,
     "noImplicitAny": true,
+    "strictBindCallApply": true,
     "strictNullChecks": true,
     "useDefineForClassFields": false,
     "lib": ["DOM", "DOM.Iterable", "ES2022"]

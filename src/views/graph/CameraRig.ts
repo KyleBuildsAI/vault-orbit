@@ -11,6 +11,8 @@ export class CameraRig {
 	private height = 1;
 	get busy() { return !!this.animation; }
 
+	private get win() { return this.orbit.domElement.ownerDocument?.defaultView ?? window; }
+
 	constructor(readonly eye: PerspectiveCamera, readonly orbit: OrbitControls, private settled: () => void) {
 		orbit.minDistance = 12;
 		// Convert the integration clock to OrbitControls' nominal 60 Hz rate.
@@ -53,7 +55,7 @@ export class CameraRig {
 	}
 
 	stop() {
-		cancelAnimationFrame(this.animation);
+		this.win.cancelAnimationFrame(this.animation);
 		this.animation = 0;
 	}
 
@@ -79,14 +81,14 @@ export class CameraRig {
 		const start = target.clone(), direction = eye.clone().sub(start);
 		const r = direction.length();
 		direction.normalize();
-		const began = performance.now();
+		const began = this.win.performance.now();
 		const move = (time: number) => {
 			const t = duration ? Math.min(1, Math.max(0, (time-began)/duration)) : 1;
 			const weight = t*t*(3-2*t);
 			target.lerpVectors(start, destination, weight);
 			eye.copy(target).addScaledVector(direction, r + weight * (range - r));
 			this.eye.lookAt(target);
-			if (t < 1) this.animation = requestAnimationFrame(move);
+			if (t < 1) this.animation = this.win.requestAnimationFrame(move);
 			else {
 				this.animation = 0;
 				this.settled();

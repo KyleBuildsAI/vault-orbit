@@ -16,8 +16,8 @@ export class Explorer {
 	private empty = el("div", "empty");
 	private playback: Playback;
 	private inspector: Inspector;
-	private orbit = button("orbit", "Slow orbit", () => this.f.plugin.update({ autoOrbit: !this.display.autoOrbit }));
-	private names = button("labels", "Note labels", () => this.f.plugin.update({ labels: !this.display.labels }));
+	private orbit = button("orbit", "Slow orbit", () => void this.f.plugin.update({ autoOrbit: !this.display.autoOrbit }));
+	private names = button("labels", "Note labels", () => void this.f.plugin.update({ labels: !this.display.labels }));
 	private hide = button("hide", "Hide controls (H)", () => this.cinema());
 	private restore = button("restore", "Show controls (H)", () => this.cinema());
 	private s = this.f.slice;
@@ -32,7 +32,7 @@ export class Explorer {
 		const vault = el("div", "vault");
 		vault.append(el("div", "vault-name", f.local ? "Local graph" : f.plugin.app.vault.getName?.() || "Vault"), this.stats);
 		const search = button("search", "Find a note (/)", () => this.toggle("search"));
-		search.classList.add("pg-find");
+		search.classList.add("pg-find", "pg-captioned");
 		search.append(el("span", "caption", "Find a note"), el("kbd", "shortcut", "/"));
 		const settings = button("settings", "Display settings", () => this.toggle("settings"));
 		this.panels.set("search", search).set("settings", settings);
@@ -62,10 +62,10 @@ export class Explorer {
 			this.spreadValue.textContent = spread.value;
 			f.previewSpacing(spread.valueAsNumber);
 		};
-		spread.onchange = () => this.f.plugin.update({ spacing: spread.valueAsNumber });
-		spread.ondblclick = () => this.f.plugin.update({ spacing: spacingRange.initial });
+		spread.onchange = () => void this.f.plugin.update({ spacing: spread.valueAsNumber });
+		spread.ondblclick = () => void this.f.plugin.update({ spacing: spacingRange.initial });
 		const adjust = (step: number) => {
-			this.f.plugin.update({ spacing: clampSpacing(this.display.spacing + step) });
+			void this.f.plugin.update({ spacing: clampSpacing(this.display.spacing + step) });
 		};
 		spacing.append(button("compact", "Shrink node spacing", () => adjust(-1)), spread,
 			button("expand", "Expand node spacing", () => adjust(1)), this.spreadValue);

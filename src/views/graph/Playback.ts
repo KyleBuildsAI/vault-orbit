@@ -28,6 +28,8 @@ export class Playback {
 	private all = textButton("Show all", () => this.step(this.s.end));
 	private observer: ResizeObserver;
 
+	private get win() { return this.root.ownerDocument.defaultView ?? window; }
+
 	constructor(private s: Slice, private seek: (index: number, through?: number, take?: number) => void, basis: (b: Basis) => void, help: () => void) {
 		this.root.setAttribute("role", "group");
 		this.root.setAttribute("aria-label", "Timeline");
@@ -74,7 +76,7 @@ export class Playback {
 		this.range.oninput = () => {
 			this.stop();
 			if (pending) return;
-			pending = requestAnimationFrame(() => {
+			pending = this.win.requestAnimationFrame(() => {
 				pending = 0;
 				if (this.root.isConnected) this.step(this.range.valueAsNumber);
 			});
@@ -240,7 +242,7 @@ export class Playback {
 			// The former 1x pace is now 4x. Scale the whole interval, including
 			// sparse periods, so both timing and node spacing change together.
 			const duration = 4 * Math.max(period * Math.min(1, remaining / time.bins[next].count), remaining * 45);
-			let elapsed = 0, last = performance.now();
+			let elapsed = 0, last = this.win.performance.now();
 			const tick = (now: number) => {
 				const dt = Math.max(0, Math.min(64, now - last));
 				last = now;
@@ -249,17 +251,17 @@ export class Playback {
 				if (!this.reduced.matches || t === 1) this.move(from + (to - from) * t);
 				const count = start + Math.floor(t * remaining);
 				if (count > this.s.shown.length) this.seek(next, undefined, count);
-				if (t < 1) this.timer = requestAnimationFrame(tick);
+				if (t < 1) this.timer = this.win.requestAnimationFrame(tick);
 				else if (this.s.full) this.stop();
 				else segment();
 			};
-			this.timer = requestAnimationFrame(tick);
+			this.timer = this.win.requestAnimationFrame(tick);
 		};
 		segment();
 	}
 
 	stop() {
-		cancelAnimationFrame(this.timer);
+		this.win.cancelAnimationFrame(this.timer);
 		this.timer = 0;
 		setButton(this.play, "play", "Play timeline");
 	}

@@ -1,4 +1,4 @@
-# Vault Orbit 3D 3.0.0
+# Vault Orbit 3D 3.0.1
 
 Vault Orbit 3D uses Obsidian's local file metadata and resolved links. It never edits your notes. The plugin runs locally, without a server or API key.
 

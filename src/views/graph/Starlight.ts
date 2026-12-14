@@ -397,7 +397,7 @@ export class Starlight {
 		// A link enters with its later endpoint. Advancing the playhead now
 		// changes only draw counts and arrival timestamps, never the D3 scene.
 		const rank = (edge: Edge) => Math.max(lookup(edge.source) ?? Infinity, lookup(edge.target) ?? Infinity);
-		const ordered = (data.links as Link[]).slice().sort((a,b) => rank(a as Edge) - rank(b as Edge));
+		const ordered = (data.links as Link[]).slice().sort((a,b) => rank(a) - rank(b));
 		for (const edge of ordered) {
 			const { source, target } = edge as Edge;
 			const a = lookup(source), b = lookup(target);
@@ -449,7 +449,8 @@ export class Starlight {
 		this.dust.visible = count > 0 && (this.style.dust?.() ?? true);
 		this.dust.material.uniforms.pixelRatio.value = graph.renderer().getPixelRatio();
 		for (const batch of [this.stars, this.links]) {
-			batch.mesh.material.uniforms.viewport.value.set(Math.max(1, graph.width()), Math.max(1, graph.height()));
+			const viewport: unknown = batch.mesh.material.uniforms.viewport.value;
+			if (viewport instanceof Vector2) viewport.set(Math.max(1, graph.width()), Math.max(1, graph.height()));
 		}
 		const flow = this.links.mesh.material.uniforms;
 		flow.clarity.value = Math.max(.38, Math.min(1, 3.25 * count / Math.max(1, edges * 2)));

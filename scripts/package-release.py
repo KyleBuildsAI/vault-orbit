@@ -10,7 +10,7 @@ manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
 plugin = manifest["id"]
 assets = ["main.js", "manifest.json", "styles.css", "LICENSE", "VAULT-ORBIT-3D.md", "ORIGINS.md"]
 sources = [
-    "README.md", "LICENSE", "RELEASE.md", "VAULT-ORBIT-3D.md", "docs/vault-orbit.png",
+    "README.md", "LICENSE", "CONTRIBUTING.md", "eslint.config.mjs", ".github/workflows/attest.yml", "RELEASE.md", "VAULT-ORBIT-3D.md", "docs/vault-orbit.png",
     "package.json", "package-lock.json", "tsconfig.json", "ORIGINS.md",
     "manifest.json", "styles.css", "versions.json", ".gitignore",
     "scripts/check-release.mjs", "scripts/package-release.py", "scripts/bundle.mjs",

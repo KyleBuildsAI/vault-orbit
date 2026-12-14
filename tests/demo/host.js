@@ -73,6 +73,10 @@ function createDemo(files) {
 		parent?.append(el);
 		return el;
 	}
+	window.createSpan = () => document.createElement("span");
+	window.createSvg = tag => document.createElementNS("http://www.w3.org/2000/svg", tag);
+	Node.prototype.instanceOf = function (type) { return this instanceof type; };
+	window.createEl = (tag, options) => child(null, tag, options);
 	window.createDiv = (o) => child(null, "div", o);
 	Object.assign(HTMLElement.prototype, {
 		createEl(tag, options) {

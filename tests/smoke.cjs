@@ -12,6 +12,10 @@ class Events { listeners={}; on(k,f){(this.listeners[k]??=new Set()).add(f);retu
 class Plugin{register(){} registerEvent(){} registerView(k,f){this[k]=f} addCommand(){} addRibbonIcon(){} async loadData(){return null} async saveData(data){window.saved=data}}
 class ItemView{constructor(){this.containerEl=document.body;this.contentEl=document.querySelector('.view-content');this.app=window.app}}
 class Control {setButtonText(){return this}setIcon(){return this}setTooltip(){return this}onClick(){return this}setDisabled(){return this}setName(){return this}addToggle(){return this}setClass(){return this}addSlider(){return this}}
+window.createSpan = () => document.createElement("span");
+window.createSvg = tag => document.createElementNS("http://www.w3.org/2000/svg", tag);
+Node.prototype.instanceOf = function (type) { return this instanceof type; };
+window.createEl=tag=>document.createElement(tag)
 window.createDiv=({cls})=>Object.assign(document.createElement('div'),{className:cls})
 HTMLElement.prototype.createDiv=function(opts){const d=createDiv(opts);this.append(d);return d}
 HTMLElement.prototype.empty=function(){this.replaceChildren()}

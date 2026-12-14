@@ -32,6 +32,8 @@ assert.ok(code.includes(read("LICENSE").trim()));
 assert.ok(code.includes(read("release/Third-party-notices.txt").trim().replaceAll("*/", "* /")));
 assert.doesNotMatch(code, /Run motion test|Testing orbit|sourceMappingURL=data:/);
 assert.doesNotMatch(read("styles.css"), /pg-motion-test|pg-slider/);
+assert.doesNotMatch(code, /\b(?:eval|fetch|Function)\s*\(|\bXMLHttpRequest\b/);
+assert.doesNotMatch(read("styles.css"), /!important|:has\(/);
 const imports = [...code.matchAll(/require\(["']([^"']+)["']\)/g)].map(m => m[1]);
 assert.deepEqual([...new Set(imports)], ["obsidian"]);
 console.log(name, version, "release checks passed.");

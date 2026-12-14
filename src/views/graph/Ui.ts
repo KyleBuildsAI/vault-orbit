@@ -28,11 +28,10 @@ const paths = {
 export type Icon = keyof typeof paths;
 
 export function icon(name: Icon) {
-	const ns = "http://www.w3.org/2000/svg";
-	const svg = document.createElementNS(ns, "svg");
+	const svg = createSvg("svg");
 	svg.setAttribute("viewBox", "0 0 24 24");
 	svg.setAttribute("aria-hidden", "true");
-	const p = document.createElementNS(ns, "path");
+	const p = createSvg("path");
 	p.setAttribute("d", paths[name]);
 	if (name === "play" || name === "pause") p.setAttribute("fill", "currentColor");
 	svg.append(p);
@@ -40,7 +39,7 @@ export function icon(name: Icon) {
 }
 
 export function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls = "", text = "") {
-	const element = document.createElement(tag);
+	const element = createEl(tag);
 	if (cls) element.className = "pg-" + cls;
 	if (text) element.textContent = text;
 	return element;
@@ -50,6 +49,7 @@ export function setButton(btn: HTMLButtonElement, name: Icon | null, title: stri
 	btn.title = title;
 	btn.setAttribute("aria-label", title);
 	btn.replaceChildren();
+	btn.classList.toggle("pg-captioned", !!text);
 	if (name) btn.append(icon(name));
 	if (text) btn.append(el("span", "caption", text));
 }
